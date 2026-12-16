@@ -33,7 +33,7 @@ const academicYearSchema = z
 
 const semesterSchema = z
   .object({
-    academicYearId: z.string().uuid("Select a valid academic year."),
+    academicYearId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid academic year."),
     name: z.string().trim().min(2, "Semester name is required (e.g. Semester 1)."),
     startDate: z.string().optional(),
     endDate: z.string().optional(),
@@ -50,8 +50,8 @@ const levelSchema = z.object({
 
 const classSchema = z.object({
   name: z.string().trim().min(2, "Class name is required (e.g. HNS2-A)."),
-  levelId: z.string().uuid("Select a valid level."),
-  academicYearId: z.string().uuid("Select a valid academic year."),
+  levelId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid level."),
+  academicYearId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid academic year."),
   description: z.string().trim().max(200).optional(),
   capacity: z
     .union([z.literal(""), z.coerce.number().int().positive("Capacity must be positive.")])

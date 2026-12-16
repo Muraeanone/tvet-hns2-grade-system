@@ -41,7 +41,7 @@ const updateLecturerSchema = z.object({
 });
 
 const resetPasswordSchema = z.object({
-  lecturerId: z.string().uuid(),
+  lecturerId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
   newPassword: z
     .string()
     .min(8, "Temporary password must be at least 8 characters.")
@@ -49,10 +49,10 @@ const resetPasswordSchema = z.object({
 });
 
 const assignLecturerSchema = z.object({
-  lecturerId: z.string().uuid("Select a valid lecturer."),
-  subjectId: z.string().uuid("Select a valid subject."),
-  classId: z.string().uuid("Select a valid class."),
-  semesterId: z.string().uuid("Select a valid semester."),
+  lecturerId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid lecturer."),
+  subjectId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid subject."),
+  classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid class."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid semester."),
 });
 
 export async function registerLecturerAction(

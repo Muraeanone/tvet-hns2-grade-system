@@ -14,7 +14,7 @@ const subjectSchema = z.object({
     .max(20),
   name: z.string().trim().min(2, "Subject name is required.").max(150),
   description: z.string().trim().max(400).optional(),
-  levelId: z.string().uuid("Select a valid level."),
+  levelId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid level."),
   semesterId: z.string().optional(),
   creditHours: z.coerce
     .number()
@@ -24,10 +24,10 @@ const subjectSchema = z.object({
 });
 
 const assignmentSchema = z.object({
-  lecturerId: z.string().uuid("Select a valid lecturer."),
-  subjectId: z.string().uuid("Select a valid subject."),
-  classId: z.string().uuid("Select a valid class."),
-  semesterId: z.string().uuid("Select a valid semester."),
+  lecturerId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid lecturer."),
+  subjectId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid subject."),
+  classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid class."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid semester."),
 });
 
 function friendlyDbError(msg: string, fallback: string): string {

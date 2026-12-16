@@ -19,8 +19,8 @@ const registerStudentSchema = z.object({
     .string()
     .min(8, "Initial password must be at least 8 characters.")
     .max(100),
-  classId: z.string().uuid("Select a valid class."),
-  semesterId: z.string().uuid("Select a valid semester."),
+  classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid class."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid semester."),
   phone: z.string().trim().max(40).optional(),
   notes: z.string().trim().max(300).optional(),
 });
@@ -32,13 +32,13 @@ const updateStudentSchema = z.object({
 });
 
 const transferStudentSchema = z.object({
-  studentId: z.string().uuid(),
-  classId: z.string().uuid("Select a destination class."),
-  semesterId: z.string().uuid("Select a semester."),
+  studentId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
+  classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a destination class."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a semester."),
 });
 
 const resetPasswordSchema = z.object({
-  studentId: z.string().uuid(),
+  studentId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
   newPassword: z
     .string()
     .min(8, "Temporary password must be at least 8 characters.")
@@ -49,8 +49,8 @@ const bulkRowSchema = z.object({
   studentId: z.string().trim().min(3, "Student ID is required.").max(40),
   fullName: z.string().trim().min(2, "Full name is required.").max(120),
   password: z.string().min(8, "Password must be at least 8 characters.").max(100),
-  classId: z.string().uuid("Valid class is required."),
-  semesterId: z.string().uuid("Valid semester is required."),
+  classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Valid class is required."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Valid semester is required."),
   phone: z.string().trim().max(40).optional(),
 });
 

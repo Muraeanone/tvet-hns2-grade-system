@@ -13,10 +13,10 @@ import type { ResultStatus } from "@/types/database";
 import type { ActionResult } from "@/components/ui/form-feedback";
 
 const batchKeySchema = z.object({
-  subjectId: z.string().uuid(),
-  classId: z.string().uuid(),
-  semesterId: z.string().uuid(),
-  assessmentConfigId: z.string().uuid(),
+  subjectId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
+  classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
+  assessmentConfigId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
 });
 
 async function fetchBatchRows(
@@ -326,7 +326,7 @@ export async function unpublishSubmissionAction(payload: {
 }
 
 const semesterVisibilitySchema = z.object({
-  semesterId: z.string().uuid(),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
   visible: z.boolean(),
 });
 

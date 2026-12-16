@@ -12,15 +12,15 @@ import type { ResultStatus } from "@/types/database";
 import type { ActionResult } from "@/components/ui/form-feedback";
 
 const batchEntrySchema = z.object({
-  subjectId: z.string().uuid("Select a valid subject."),
-  classId: z.string().uuid("Select a valid class."),
-  semesterId: z.string().uuid("Select a valid semester."),
-  assessmentConfigId: z.string().uuid("Select a valid assessment category."),
+  subjectId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid subject."),
+  classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid class."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid semester."),
+  assessmentConfigId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid assessment category."),
   targetStatus: z.enum(["draft", "submitted", "published"]),
   entries: z
     .array(
       z.object({
-        studentId: z.string().uuid(),
+        studentId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Invalid identifier."),
         marksObtained: z.number(),
         remarks: z.string().max(250).optional(),
       })

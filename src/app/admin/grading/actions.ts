@@ -8,8 +8,8 @@ import type { ActionResult } from "@/components/ui/form-feedback";
 
 const gradingConfigSchema = z.object({
   name: z.string().trim().min(3, "Configuration name is required."),
-  semesterId: z.string().uuid("Select a valid semester."),
-  levelId: z.string().uuid("Select a valid level."),
+  semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid semester."),
+  levelId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid level."),
   passMarkTotal: z.coerce
     .number()
     .min(0, "Pass mark must be >= 0.")
@@ -18,7 +18,7 @@ const gradingConfigSchema = z.object({
 });
 
 const assessmentSchema = z.object({
-  gradingConfigId: z.string().uuid("Select a grading configuration."),
+  gradingConfigId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a grading configuration."),
   assessmentType: z.enum([
     "class_test",
     "assignment",
@@ -39,7 +39,7 @@ const assessmentSchema = z.object({
 
 const gradeScaleSchema = z
   .object({
-    gradingConfigId: z.string().uuid("Select a grading configuration."),
+    gradingConfigId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a grading configuration."),
     letterGrade: z.string().trim().min(1, "Letter grade is required.").max(10),
     minPercentage: z.coerce.number().min(0).max(100),
     maxPercentage: z.coerce.number().min(0).max(100),
