@@ -669,7 +669,7 @@ export function LecturerManager({
                             if (!window.confirm("Remove this assignment?")) return;
                             const res = await removeLecturerAssignmentAction(a.id);
                             setFeedback(res);
-                            if (res.success) setViewingLecturer(null);
+                            if (res?.success) setViewingLecturer(null);
                           }}
                           className="rounded p-1 text-destructive hover:bg-destructive/10"
                           title="Remove assignment"
@@ -693,7 +693,7 @@ export function LecturerManager({
             action={async (fd) => {
               const res = await updateLecturerAction(editingLecturer.id, fd);
               setFeedback(res);
-              if (res.success) setEditingLecturer(null);
+              if (res?.success) setEditingLecturer(null);
             }}
             className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
           >
@@ -777,7 +777,7 @@ export function LecturerManager({
             action={async (fd) => {
               const res = await assignLecturerSubjectClassAction(fd);
               setFeedback(res);
-              if (res.success) setAssigningLecturer(null);
+              if (res?.success) setAssigningLecturer(null);
             }}
             className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
           >
@@ -865,7 +865,7 @@ export function LecturerManager({
             action={async (fd) => {
               const res = await resetLecturerPasswordAction(fd);
               setFeedback(res);
-              if (res.success) setResetLecturer(null);
+              if (res?.success) setResetLecturer(null);
             }}
             className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
           >

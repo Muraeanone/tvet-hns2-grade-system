@@ -697,7 +697,7 @@ export function SubjectManager({
                                         reassignLecturerId
                                       );
                                       setFeedback(res);
-                                      if (res.success) setEditingAssignId(null);
+                                      if (res?.success) setEditingAssignId(null);
                                     }}
                                     className="rounded p-1.5 text-emerald-600 hover:bg-muted"
                                     title="Save reassignment"
@@ -766,7 +766,7 @@ export function SubjectManager({
             action={async (fd) => {
               const res = await updateSubjectAction(editingSubject.id, fd);
               setFeedback(res);
-              if (res.success) setEditingSubject(null);
+              if (res?.success) setEditingSubject(null);
             }}
             className="w-full max-w-lg space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
           >

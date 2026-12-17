@@ -243,7 +243,7 @@ export function ResultApprovalManager({
       });
       setModalFeedback(res);
       setFeedback(res);
-      if (res.success) {
+      if (res?.success) {
         router.refresh();
       }
     });
@@ -262,7 +262,7 @@ export function ResultApprovalManager({
       });
       setModalFeedback(res);
       setFeedback(res);
-      if (res.success) {
+      if (res?.success) {
         setRejectReason("");
         router.refresh();
       }
@@ -281,7 +281,7 @@ export function ResultApprovalManager({
       });
       setModalFeedback(res);
       setFeedback(res);
-      if (res.success) {
+      if (res?.success) {
         router.refresh();
       }
     });
@@ -292,7 +292,7 @@ export function ResultApprovalManager({
     startTransition(async () => {
       const res = await toggleGlobalVisibilityAction(nextVisible);
       setFeedback(res);
-      if (res.success) router.refresh();
+      if (res?.success) router.refresh();
     });
   }
 
@@ -304,7 +304,7 @@ export function ResultApprovalManager({
         visible: nextVisible,
       });
       setFeedback(res);
-      if (res.success) router.refresh();
+      if (res?.success) router.refresh();
     });
   }
 
@@ -321,7 +321,7 @@ export function ResultApprovalManager({
       });
       setModalFeedback(res);
       setFeedback(res);
-      if (res.success) {
+      if (res?.success) {
         setUnpublishReason("");
         router.refresh();
       }

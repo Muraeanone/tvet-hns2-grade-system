@@ -193,7 +193,7 @@ export function AcademicManager({
                         const res = await runAction(y.id, () =>
                           updateAcademicYearAction(y.id, fd)
                         );
-                        if (res.success) setEditingYearId(null);
+                        if (res?.success) setEditingYearId(null);
                       }}
                       className="space-y-2 bg-muted/20 p-3"
                     >
@@ -399,7 +399,7 @@ export function AcademicManager({
                           const res = await runAction(s.id, () =>
                             updateSemesterAction(s.id, fd)
                           );
-                          if (res.success) setEditingSemId(null);
+                          if (res?.success) setEditingSemId(null);
                         }}
                         className="space-y-2 bg-muted/20 p-3"
                       >
@@ -622,7 +622,7 @@ export function AcademicManager({
                         const res = await runAction(lvl.id, () =>
                           updateLevelAction(lvl.id, fd)
                         );
-                        if (res.success) setEditingLevelId(null);
+                        if (res?.success) setEditingLevelId(null);
                       }}
                       className="space-y-2 bg-muted/20 p-3"
                     >
@@ -794,7 +794,7 @@ export function AcademicManager({
                           const res = await runAction(c.id, () =>
                             updateClassAction(c.id, fd)
                           );
-                          if (res.success) setEditingClassId(null);
+                          if (res?.success) setEditingClassId(null);
                         }}
                         className="space-y-2 bg-muted/20 p-3"
                       >

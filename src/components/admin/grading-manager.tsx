@@ -214,7 +214,7 @@ export function GradingManager({
                 action={async (fd) => {
                   const res = await updateGradingConfigAction(selectedConfig.id, fd);
                   setFeedback(res);
-                  if (res.success) setEditingCfg(false);
+                  if (res?.success) setEditingCfg(false);
                 }}
                 className="space-y-3 rounded-md border border-border bg-muted/20 p-3"
               >
@@ -491,7 +491,7 @@ export function GradingManager({
                               action={async (fd) => {
                                 const res = await updateAssessmentConfigAction(a.id, fd);
                                 setFeedback(res);
-                                if (res.success) setEditingAssessId(null);
+                                if (res?.success) setEditingAssessId(null);
                               }}
                               className="grid gap-2 sm:grid-cols-6"
                             >
@@ -700,7 +700,7 @@ export function GradingManager({
                                 action={async (fd) => {
                                   const res = await updateGradeScaleAction(s.id, fd);
                                   setFeedback(res);
-                                  if (res.success) setEditingScaleId(null);
+                                  if (res?.success) setEditingScaleId(null);
                                 }}
                                 className="grid gap-2 sm:grid-cols-6"
                               >

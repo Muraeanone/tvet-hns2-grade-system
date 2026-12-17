@@ -932,7 +932,7 @@ export function StudentManager({
             action={async (fd) => {
               const res = await updateStudentAction(editingStudent.id, fd);
               setFeedback(res);
-              if (res.success) setEditingStudent(null);
+              if (res?.success) setEditingStudent(null);
             }}
             className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
           >
@@ -997,7 +997,7 @@ export function StudentManager({
             action={async (fd) => {
               const res = await transferStudentClassAction(fd);
               setFeedback(res);
-              if (res.success) setTransferStudent(null);
+              if (res?.success) setTransferStudent(null);
             }}
             className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
           >
@@ -1070,7 +1070,7 @@ export function StudentManager({
             action={async (fd) => {
               const res = await resetStudentPasswordAction(fd);
               setFeedback(res);
-              if (res.success) setResetStudent(null);
+              if (res?.success) setResetStudent(null);
             }}
             className="w-full max-w-md space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
           >
