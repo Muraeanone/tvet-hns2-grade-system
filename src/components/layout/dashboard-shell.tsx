@@ -75,14 +75,16 @@ export function DashboardShell({
     <div className="flex h-full flex-col justify-between bg-card px-4 py-5">
       <div>
         <div className="mb-6 flex items-center gap-2.5 px-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Cpu className="h-5 w-5" />
-          </div>
+          <img
+            src="/logo.webp"
+            alt="Admas University"
+            className="h-9 w-9 rounded-full object-contain"
+          />
           <div>
             <p className="text-sm font-bold leading-tight text-foreground">
-              TVET HNS2
+              Admas University
             </p>
-            <p className="text-xs text-muted-foreground">Grade System</p>
+            <p className="text-xs text-muted-foreground">TVET HNS Portal</p>
           </div>
         </div>
 
@@ -163,8 +165,12 @@ export function DashboardShell({
       <div className="flex flex-1 flex-col">
         <header className="no-print flex h-14 items-center justify-between border-b border-border bg-card px-4 md:hidden">
           <div className="flex items-center gap-2">
-            <Cpu className="h-5 w-5 text-primary" />
-            <span className="text-sm font-bold">TVET HNS2</span>
+            <img
+              src="/logo.webp"
+              alt="Admas University"
+              className="h-7 w-7 rounded-full object-contain"
+            />
+            <span className="text-sm font-bold">Admas University</span>
           </div>
           <button
             type="button"

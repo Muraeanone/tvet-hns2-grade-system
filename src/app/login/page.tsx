@@ -26,14 +26,16 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-md rounded-xl border border-border bg-card p-8 shadow-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <Cpu className="h-6 w-6" />
-          </div>
+          <img
+            src="/logo.webp"
+            alt="Admas University Logo"
+            className="mb-3 h-16 w-16 rounded-full object-contain"
+          />
           <h1 className="text-xl font-bold tracking-tight text-foreground">
-            TVET HNS2 Grade Portal
+            Admas University
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Hardware and Networking Department
+            Megenagna Campus • TVET HNS Grade Portal
           </p>
         </div>
 

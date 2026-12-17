@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TVET HNS2 | Grade Management System",
+  title: "Admas University | TVET HNS Grade Portal",
   description:
     "Academic Grade Management System for TVET Hardware and Networking (HNS2) Department",
 };
