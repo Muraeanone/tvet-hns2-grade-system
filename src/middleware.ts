@@ -38,9 +38,11 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
   const isPublicPath = PUBLIC_PATHS.some((p) => pathname.startsWith(p));
+  const isServerAction =
+    request.method === "POST" && request.headers.has("next-action");
 
   if (!user) {
-    if (!isPublicPath) {
+    if (!isPublicPath && !isServerAction) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/login";
       return NextResponse.redirect(loginUrl);
@@ -48,7 +50,6 @@ export async function middleware(request: NextRequest) {
     return supabaseResponse;
   }
 
-  // Fetch active role & password change flag
   const { data: profile } = await supabase
     .from("profiles")
     .select("role, is_active, must_change_password")
@@ -57,13 +58,20 @@ export async function middleware(request: NextRequest) {
 
   if (!profile || !profile.is_active) {
     await supabase.auth.signOut();
-    const loginUrl = request.nextUrl.clone();
-    loginUrl.pathname = "/login";
-    loginUrl.searchParams.set("error", "account_inactive");
-    return NextResponse.redirect(loginUrl);
+    if (!isServerAction) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/login";
+      loginUrl.searchParams.set("error", "account_inactive");
+      return NextResponse.redirect(loginUrl);
+    }
+    return supabaseResponse;
   }
 
   const role = profile.role as UserRole;
+
+  if (isServerAction) {
+    return supabaseResponse;
+  }
 
   if (profile.must_change_password && pathname !== "/change-password") {
     const changeUrl = request.nextUrl.clone();
