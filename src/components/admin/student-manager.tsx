@@ -57,6 +57,9 @@ export interface StudentRow {
   is_active: boolean;
   must_change_password: boolean;
   phone: string | null;
+  address: string | null;
+  emergency_contact_name: string | null;
+  emergency_contact_phone: string | null;
   notes: string | null;
   created_at: string;
   enrollments: StudentEnrollmentInfo[];
@@ -651,6 +654,36 @@ export function StudentManager({
                     className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                   />
                 </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium">
+                    Address (Optional)
+                  </label>
+                  <input
+                    name="address"
+                    placeholder="Sub-city, Woreda, Addis Ababa"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium">
+                    Emergency Contact Name (Optional)
+                  </label>
+                  <input
+                    name="emergencyContactName"
+                    placeholder="Parent / Guardian full name"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium">
+                    Emergency Contact Phone (Optional)
+                  </label>
+                  <input
+                    name="emergencyContactPhone"
+                    placeholder="+251..."
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </div>
 
                 <div>
                   <label className="mb-1 block text-xs font-medium">
@@ -896,6 +929,18 @@ export function StudentManager({
                   <p className="text-xs text-muted-foreground">Phone</p>
                   <p>{viewingStudent.phone || "—"}</p>
                 </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Address</p>
+                  <p>{viewingStudent.address || "—"}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Emergency Contact</p>
+                  <p>{viewingStudent.emergency_contact_name || "—"}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Emergency Phone</p>
+                  <p>{viewingStudent.emergency_contact_phone || "—"}</p>
+                </div>
               </div>
               {viewingStudent.notes && (
                 <div>
@@ -962,6 +1007,20 @@ export function StudentManager({
                 defaultValue={editingStudent.phone ?? ""}
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium">Address</label>
+              <input name="address" defaultValue={editingStudent.address ?? ""} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium">Emergency Contact Name</label>
+                <input name="emergencyContactName" defaultValue={editingStudent.emergency_contact_name ?? ""} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium">Emergency Contact Phone</label>
+                <input name="emergencyContactPhone" defaultValue={editingStudent.emergency_contact_phone ?? ""} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+              </div>
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium">Notes</label>

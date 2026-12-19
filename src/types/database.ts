@@ -27,6 +27,12 @@ export interface Profile {
   notes?: string | null;
   contact_email?: string | null;
   specialization?: string | null;
+  address?: string | null;
+  qualification?: string | null;
+  office_room?: string | null;
+  employment_type?: string | null;
+  emergency_contact_name?: string | null;
+  emergency_contact_phone?: string | null;
   created_at: string;
   updated_at: string;
 }

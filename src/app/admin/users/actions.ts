@@ -24,6 +24,10 @@ const registerLecturerSchema = z.object({
     .optional(),
   phone: z.string().trim().max(40).optional(),
   specialization: z.string().trim().max(120).optional(),
+  qualification: z.string().trim().max(120).optional(),
+  address: z.string().trim().max(200).optional(),
+  officeRoom: z.string().trim().max(80).optional(),
+  employmentType: z.string().trim().max(40).optional(),
   notes: z.string().trim().max(300).optional(),
   subjectId: z.string().optional(),
   classId: z.string().optional(),
@@ -37,6 +41,10 @@ const updateLecturerSchema = z.object({
     .optional(),
   phone: z.string().trim().max(40).optional(),
   specialization: z.string().trim().max(120).optional(),
+  qualification: z.string().trim().max(120).optional(),
+  address: z.string().trim().max(200).optional(),
+  officeRoom: z.string().trim().max(80).optional(),
+  employmentType: z.string().trim().max(40).optional(),
   notes: z.string().trim().max(300).optional(),
 });
 
@@ -68,6 +76,10 @@ export async function registerLecturerAction(
     contactEmail: formData.get("contactEmail") || "",
     phone: formData.get("phone") || undefined,
     specialization: formData.get("specialization") || undefined,
+    qualification: formData.get("qualification") || undefined,
+    address: formData.get("address") || undefined,
+    officeRoom: formData.get("officeRoom") || undefined,
+    employmentType: formData.get("employmentType") || undefined,
     notes: formData.get("notes") || undefined,
     subjectId: formData.get("subjectId") || undefined,
     classId: formData.get("classId") || undefined,
@@ -133,6 +145,10 @@ export async function registerLecturerAction(
     contact_email: parsed.data.contactEmail || null,
     phone: parsed.data.phone || null,
     specialization: parsed.data.specialization || null,
+    qualification: parsed.data.qualification || null,
+    address: parsed.data.address || null,
+    office_room: parsed.data.officeRoom || null,
+    employment_type: parsed.data.employmentType || null,
     notes: parsed.data.notes || null,
   });
 
@@ -200,6 +216,10 @@ export async function updateLecturerAction(
     contactEmail: formData.get("contactEmail") || "",
     phone: formData.get("phone") || undefined,
     specialization: formData.get("specialization") || undefined,
+    qualification: formData.get("qualification") || undefined,
+    address: formData.get("address") || undefined,
+    officeRoom: formData.get("officeRoom") || undefined,
+    employmentType: formData.get("employmentType") || undefined,
     notes: formData.get("notes") || undefined,
   });
 
@@ -218,6 +238,10 @@ export async function updateLecturerAction(
       contact_email: parsed.data.contactEmail || null,
       phone: parsed.data.phone || null,
       specialization: parsed.data.specialization || null,
+      qualification: parsed.data.qualification || null,
+      address: parsed.data.address || null,
+      office_room: parsed.data.officeRoom || null,
+      employment_type: parsed.data.employmentType || null,
       notes: parsed.data.notes || null,
     })
     .eq("id", lecturerUuid)

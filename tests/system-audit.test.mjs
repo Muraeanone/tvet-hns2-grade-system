@@ -75,6 +75,7 @@ test("SQL migrations 001-006 are ordered, non-destructive, and preserve RLS", ()
     "004_lecturer_subject_fields.sql",
     "005_grading_and_settings_fields.sql",
     "006_result_review_fields.sql",
+    "007_extended_profile_fields.sql",
   ]);
 
   for (const file of files) {

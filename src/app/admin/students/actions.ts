@@ -22,12 +22,18 @@ const registerStudentSchema = z.object({
   classId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid class."),
   semesterId: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "Select a valid semester."),
   phone: z.string().trim().max(40).optional(),
+  address: z.string().trim().max(200).optional(),
+  emergencyContactName: z.string().trim().max(120).optional(),
+  emergencyContactPhone: z.string().trim().max(40).optional(),
   notes: z.string().trim().max(300).optional(),
 });
 
 const updateStudentSchema = z.object({
   fullName: z.string().trim().min(2, "Full name is required.").max(120),
   phone: z.string().trim().max(40).optional(),
+  address: z.string().trim().max(200).optional(),
+  emergencyContactName: z.string().trim().max(120).optional(),
+  emergencyContactPhone: z.string().trim().max(40).optional(),
   notes: z.string().trim().max(300).optional(),
 });
 
@@ -72,6 +78,9 @@ export async function registerStudentAction(
     classId: formData.get("classId"),
     semesterId: formData.get("semesterId"),
     phone: formData.get("phone") || undefined,
+    address: formData.get("address") || undefined,
+    emergencyContactName: formData.get("emergencyContactName") || undefined,
+    emergencyContactPhone: formData.get("emergencyContactPhone") || undefined,
     notes: formData.get("notes") || undefined,
   });
 
@@ -132,6 +141,9 @@ export async function registerStudentAction(
     is_active: true,
     must_change_password: true,
     phone: parsed.data.phone || null,
+    address: parsed.data.address || null,
+    emergency_contact_name: parsed.data.emergencyContactName || null,
+    emergency_contact_phone: parsed.data.emergencyContactPhone || null,
     notes: parsed.data.notes || null,
   });
 
@@ -188,6 +200,9 @@ export async function updateStudentAction(
   const parsed = updateStudentSchema.safeParse({
     fullName: formData.get("fullName"),
     phone: formData.get("phone") || undefined,
+    address: formData.get("address") || undefined,
+    emergencyContactName: formData.get("emergencyContactName") || undefined,
+    emergencyContactPhone: formData.get("emergencyContactPhone") || undefined,
     notes: formData.get("notes") || undefined,
   });
 
@@ -204,6 +219,9 @@ export async function updateStudentAction(
     .update({
       full_name: parsed.data.fullName,
       phone: parsed.data.phone || null,
+      address: parsed.data.address || null,
+      emergency_contact_name: parsed.data.emergencyContactName || null,
+      emergency_contact_phone: parsed.data.emergencyContactPhone || null,
       notes: parsed.data.notes || null,
     })
     .eq("id", studentUuid)

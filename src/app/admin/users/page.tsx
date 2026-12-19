@@ -28,7 +28,7 @@ export default async function LecturerManagementPage() {
     supabase
       .from("profiles")
       .select(
-        "id, username, full_name, is_active, must_change_password, contact_email, phone, specialization, notes, created_at"
+        "id, username, full_name, is_active, must_change_password, contact_email, phone, specialization, qualification, address, office_room, employment_type, notes, created_at"
       )
       .eq("role", "lecturer")
       .order("created_at", { ascending: false }),
@@ -83,6 +83,10 @@ export default async function LecturerManagementPage() {
     contact_email: p.contact_email ?? null,
     phone: p.phone ?? null,
     specialization: p.specialization ?? null,
+    qualification: p.qualification ?? null,
+    address: p.address ?? null,
+    office_room: p.office_room ?? null,
+    employment_type: p.employment_type ?? null,
     notes: p.notes ?? null,
     assignments: assignMap.get(p.id) ?? [],
   }));

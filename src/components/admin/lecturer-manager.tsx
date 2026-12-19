@@ -56,6 +56,10 @@ export interface LecturerRow {
   contact_email: string | null;
   phone: string | null;
   specialization: string | null;
+  qualification: string | null;
+  address: string | null;
+  office_room: string | null;
+  employment_type: string | null;
   notes: string | null;
   created_at: string;
   assignments: LecturerAssignmentInfo[];
@@ -537,6 +541,52 @@ export function LecturerManager({
                     className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                   />
                 </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium">
+                    Qualification (Optional)
+                  </label>
+                  <input
+                    name="qualification"
+                    placeholder="BSc / MSc / TVET Level A"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium">
+                    Office / Room (Optional)
+                  </label>
+                  <input
+                    name="officeRoom"
+                    placeholder="MEG-PG / Lab-02"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium">
+                    Employment Type (Optional)
+                  </label>
+                  <select
+                    name="employmentType"
+                    defaultValue=""
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  >
+                    <option value="">Select type...</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Extension">Extension</option>
+                    <option value="Contract">Contract</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium">
+                    Address (Optional)
+                  </label>
+                  <input
+                    name="address"
+                    placeholder="Sub-city, Woreda, Addis Ababa"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </div>
               </div>
 
               <div className="rounded-md border border-border bg-muted/20 p-3">
@@ -642,6 +692,22 @@ export function LecturerManager({
                   <p className="text-xs text-muted-foreground">Phone</p>
                   <p>{viewingLecturer.phone || "—"}</p>
                 </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Qualification</p>
+                  <p>{viewingLecturer.qualification || "—"}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Office / Room</p>
+                  <p>{viewingLecturer.office_room || "—"}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Employment Type</p>
+                  <p>{viewingLecturer.employment_type || "—"}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Address</p>
+                  <p>{viewingLecturer.address || "—"}</p>
+                </div>
               </div>
 
               <div>
@@ -742,6 +808,32 @@ export function LecturerManager({
                 defaultValue={editingLecturer.specialization ?? ""}
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium">Qualification</label>
+                <input name="qualification" defaultValue={editingLecturer.qualification ?? ""} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium">Office / Room</label>
+                <input name="officeRoom" defaultValue={editingLecturer.office_room ?? ""} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium">Employment Type</label>
+                <select name="employmentType" defaultValue={editingLecturer.employment_type ?? ""} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
+                  <option value="">Select type...</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Extension">Extension</option>
+                  <option value="Contract">Contract</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium">Address</label>
+                <input name="address" defaultValue={editingLecturer.address ?? ""} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+              </div>
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium">Notes</label>

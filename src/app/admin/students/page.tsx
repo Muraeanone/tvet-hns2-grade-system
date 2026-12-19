@@ -28,7 +28,7 @@ export default async function StudentManagementPage() {
   ] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id, username, full_name, is_active, must_change_password, phone, notes, created_at")
+      .select("id, username, full_name, is_active, must_change_password, phone, address, emergency_contact_name, emergency_contact_phone, notes, created_at")
       .eq("role", "student")
       .order("created_at", { ascending: false }),
     supabase
@@ -85,6 +85,9 @@ export default async function StudentManagementPage() {
   const students: StudentRow[] = (studentProfiles ?? []).map((p) => ({
     ...p,
     phone: p.phone ?? null,
+    address: p.address ?? null,
+    emergency_contact_name: p.emergency_contact_name ?? null,
+    emergency_contact_phone: p.emergency_contact_phone ?? null,
     notes: p.notes ?? null,
     enrollments: enrollMap.get(p.id) ?? [],
   }));
