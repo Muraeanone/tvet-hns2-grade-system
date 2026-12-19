@@ -9,16 +9,16 @@ A full-stack, role-based academic grade management and reporting portal built wi
 ## Screenshots
 
 ### Admin Dashboard & Audit Log
-[docs/screenshots/admin-dashboard.png]
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
 ### Lecturer Result Upload
-[docs/screenshots/lecturer-upload.png]
+![Lecturer Result Upload](docs/screenshots/lecturer-upload.png)
 
 ### Student Dashboard
-[docs/screenshots/student-dashboard.png]
+![Student Dashboard](docs/screenshots/student-dashboard.png)
 
 ### Student Results & Weighted Assessment Breakdown
-[docs/screenshots/student-results.png]
+![Student Results](docs/screenshots/student-results.png)
 
 ## Key Features
 
